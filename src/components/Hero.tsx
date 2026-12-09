@@ -60,7 +60,7 @@ export default function Hero() {
             </div>
           </div>
 
-          <div className="brief" aria-labelledby="brief-title">
+          <div className="brief panel" aria-labelledby="brief-title">
             <h2 className="brief__title" id="brief-title">
               {brief.title}
             </h2>
@@ -69,7 +69,7 @@ export default function Hero() {
             <ChipGroup label={brief.businessLabel} options={brief.businessOptions} value={business} onChange={setBusiness} />
             <ChipGroup label={brief.needLabel} options={brief.needOptions} value={need} onChange={setNeed} />
 
-            <a className="btn btn--primary btn--block" href={whatsappLink(message)} target="_blank" rel="noopener noreferrer">
+            <a className="btn btn--whatsapp btn--block" href={whatsappLink(message)} target="_blank" rel="noopener noreferrer">
               {brief.cta}
             </a>
           </div>

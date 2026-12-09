@@ -20,7 +20,7 @@ export default function Header() {
           ))}
         </nav>
 
-        <a className="btn btn--primary btn--small" href={whatsappLink()} target="_blank" rel="noopener noreferrer">
+        <a className="btn btn--whatsapp btn--small" href={whatsappLink()} target="_blank" rel="noopener noreferrer">
           WhatsApp
         </a>
       </div>

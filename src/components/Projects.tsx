@@ -1,4 +1,5 @@
 import { projects } from "../content";
+import SectionHeader from "./SectionHeader";
 import { whatsappLink } from "../whatsapp";
 
 /** Maqueta del sitio de ejemplo, dibujada con CSS para no depender de imágenes. */
@@ -47,12 +48,10 @@ export default function Projects() {
   return (
     <section className="section" id="proyectos" aria-labelledby="proyectos-title">
       <div className="wrap">
-        <h2 className="section__title" id="proyectos-title">
-          Proyectos
-        </h2>
+        <SectionHeader id="proyectos-title" index="03" title="Proyectos" />
 
         <div className="projects">
-          <article className="project">
+          <article className="project panel">
             <DessertMockup />
             <div className="project__body">
               <p className="tag">{featured.tag}</p>

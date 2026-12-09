@@ -23,7 +23,8 @@ export const nav = [
   { label: "Servicios", href: "#servicios" },
   { label: "Proceso", href: "#proceso" },
   { label: "Proyectos", href: "#proyectos" },
-  { label: "Contacto", href: "#contacto" },
+  { label: "Tecnologías", href: "#tecnologias" },
+  { label: "Quién soy", href: "#quien" },
 ];
 
 export const hero = {

@@ -1,12 +1,11 @@
 import { stack } from "../content";
+import SectionHeader from "./SectionHeader";
 
 export default function Stack() {
   return (
-    <section className="section section--tint" aria-labelledby="stack-title">
+    <section className="section" id="tecnologias" aria-labelledby="stack-title">
       <div className="wrap">
-        <h2 className="section__title" id="stack-title">
-          Tecnologías con las que trabajo
-        </h2>
+        <SectionHeader id="stack-title" index="04" title="Tecnologías con las que trabajo" />
 
         <dl className="stack">
           {stack.map((block) => (

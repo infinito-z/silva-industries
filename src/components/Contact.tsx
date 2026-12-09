@@ -48,7 +48,7 @@ export default function Contact() {
               onChange={(e) => setMessage(e.target.value)}
             />
           </label>
-          <button className="btn btn--light btn--block" type="submit">
+          <button className="btn btn--primary btn--block" type="submit">
             {contact.whatsappLabel}
           </button>
         </form>
