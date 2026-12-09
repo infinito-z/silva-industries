@@ -1,4 +1,4 @@
-import { about, brand } from "../content";
+import { about, brand, isPending } from "../content";
 
 export default function About() {
   return (
@@ -9,9 +9,13 @@ export default function About() {
         </h2>
         <div className="about__body">
           <p className="about__text">{about.text}</p>
-          <a className="btn btn--ghost" href={brand.portfolioUrl} target="_blank" rel="noopener noreferrer">
-            {about.linkLabel}
-          </a>
+          {isPending(brand.portfolioUrl) ? (
+            <p className="pending-note">{brand.portfolioUrl}</p>
+          ) : (
+            <a className="btn btn--ghost" href={brand.portfolioUrl} target="_blank" rel="noopener noreferrer">
+              {about.linkLabel}
+            </a>
+          )}
         </div>
       </div>
     </section>

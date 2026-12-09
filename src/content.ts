@@ -1,14 +1,22 @@
 // Todo el texto y los datos del sitio viven aquí.
 // Para cambiar un número, un servicio o un proyecto, edita solo este archivo.
 
+// Dato que aún debe completar el dueño del sitio. Todo valor que empiece con
+// "PENDIENTE" se muestra visible en pantalla (modo dev) y se lista al compilar.
+export const PENDING = "PENDIENTE";
+export const isPending = (value: string) => value.startsWith(PENDING);
+
 export const brand = {
   name: "Silva Industries",
   slogan: "Software a medida para negocios reales",
-  // Reemplaza por tu número real, con código de país y sin "+" ni espacios (Perú = 51).
-  whatsapp: "51999999999",
-  email: "hola@silvaindustries.com",
-  // Enlace a tu portafolio personal (el de programador junior).
-  portfolioUrl: "https://tu-portafolio.com",
+  // Número con código de país, sin "+" ni espacios (Perú = 51).
+  whatsapp: "51994984656",
+  email: "svsilvat@gmail.com",
+  // Enlace a tu portafolio profesional (el de programador junior).
+  portfolioUrl: "PENDIENTE: enlace a tu portafolio profesional",
+  // Dirección pública del sitio, sin "/" final. Ej.: "https://silvaindustries.pe".
+  // Mientras esté pendiente, el sitio se compila con "noindex" y sin sitemap.
+  siteUrl: "PENDIENTE: dominio del sitio (https://...)",
 };
 
 export const nav = [
