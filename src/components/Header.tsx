@@ -37,7 +37,7 @@ export default function Header() {
   return (
     <header className="site-header" ref={headerRef}>
       <div className="wrap site-header__inner">
-        <a className="logo" href="#top" aria-label={`${brand.name}, inicio`}>
+        <a className="logo" href="#top">
           <span className="logo__mark" aria-hidden="true">
             S
           </span>
