@@ -19,6 +19,15 @@ export const brand = {
   siteUrl: "PENDIENTE: dominio del sitio (https://...)",
 };
 
+// Textos para buscadores y para cuando compartes el enlace (WhatsApp, Facebook, LinkedIn...).
+// Título: máx. ~60 caracteres. Descripción: máx. ~155.
+export const seo = {
+  title: "Silva Industries | Páginas web y sistemas a medida en Perú",
+  description:
+    "Estudio de desarrollo web en Perú. Páginas web, catálogos y sistemas a medida para negocios locales. Precio fijo y trato directo. Escríbeme por WhatsApp.",
+  ogImageAlt: "Silva Industries: páginas web y sistemas a medida para negocios en Perú",
+};
+
 export const nav = [
   { label: "Servicios", href: "#servicios" },
   { label: "Proceso", href: "#proceso" },
