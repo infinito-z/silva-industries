@@ -97,20 +97,74 @@ export const process = [
   },
 ];
 
-export const projects = {
-  featured: {
-    tag: "Proyecto conceptual",
-    name: "Postres Lúcuma",
-    summary:
-      "Carta online y pedidos por WhatsApp para una pastelería ficticia, con panel para actualizar productos y precios. Lo construí para mostrar cómo trabajo.",
-    highlights: ["Catálogo con categorías", "Pedido armado y enviado por WhatsApp", "Panel de administración"],
-    stack: ["React", "TypeScript", "PHP", "MySQL"],
-    href: "",
-  },
+// ---------- Proyectos ----------
+// Para agregar un caso real: pega un objeto con status "real" dentro de `cases`
+// (hay una plantilla comentada abajo). Aparece solo en la sección Proyectos.
+// Reglas: nunca inventes resultados ni cifras; `clientConsent: true` significa que
+// el cliente te autorizó por escrito a mostrar su caso.
+
+type CaseBase = {
+  id: string;
+  name: string;
+  summary: string;
+  highlights: string[];
+  /** Tecnologías realmente usadas. Déjalo vacío si no aplica. */
+  stack: string[];
+};
+
+export type ConceptualCase = CaseBase & { status: "conceptual" };
+
+export type RealCase = CaseBase & {
+  status: "real";
+  sector: string;
+  problem: string;
+  solution: string;
+  /** Solo si tienes un resultado verificable. Si no, omítelo. */
+  result?: string;
+  clientConsent: true;
+  /** Captura del sitio en public/projects/, por ejemplo "projects/mi-cliente.webp". */
+  image?: { src: string; alt: string };
+  /** Enlace al sitio publicado. */
+  href?: string;
+};
+
+export type Case = ConceptualCase | RealCase;
+
+export const projects: {
+  cases: Case[];
+  openSlot: { title: string; description: string };
+} = {
+  cases: [
+    {
+      id: "postres-lucuma",
+      status: "conceptual",
+      name: "Postres Lúcuma",
+      summary:
+        "Diseño de ejemplo para una pastelería ficticia: carta online con pedidos por WhatsApp. Lo hice para mostrar cómo se vería el sitio de un negocio como el tuyo. No es un cliente real.",
+      highlights: ["Carta con categorías y precios", "Botón para pedir por WhatsApp", "Pensado para verse bien en el celular"],
+      stack: [],
+    },
+    // Plantilla para tu primer cliente real (descomenta y completa):
+    // {
+    //   id: "nombre-del-cliente",
+    //   status: "real",
+    //   name: "Nombre del negocio",
+    //   sector: "Pastelería en Lima",
+    //   summary: "Qué hiciste, en una frase.",
+    //   problem: "Qué problema tenía el negocio.",
+    //   solution: "Qué construiste para resolverlo.",
+    //   result: "Solo si es real y verificable.",
+    //   highlights: ["Punto 1", "Punto 2"],
+    //   stack: ["React", "TypeScript"],
+    //   clientConsent: true,
+    //   image: { src: "projects/nombre-del-cliente.webp", alt: "Descripción de la captura" },
+    //   href: "https://sitio-del-cliente.pe",
+    // },
+  ],
+  // Se muestra solo mientras no exista ningún caso real.
   openSlot: {
     title: "Tu negocio puede ser el próximo caso",
-    description:
-      "Estoy sumando mis primeros proyectos reales. Si tienes un negocio local, escríbeme y conversamos.",
+    description: "Estoy sumando mis primeros proyectos reales. Si tienes un negocio local, escríbeme y conversamos.",
   },
 };
 

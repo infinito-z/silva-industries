@@ -572,6 +572,31 @@ a {
   background: var(--forest);
   border-radius: 2px;
 }
+.project__facts {
+  display: grid;
+  gap: var(--s-3);
+  margin: 0;
+}
+.project__facts dt {
+  font-weight: 500;
+  font-size: 0.875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--panel-muted);
+}
+.project__facts dd {
+  margin: 0;
+}
+.project__image {
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--panel-text);
+  border-radius: var(--r-md);
+}
+.project__body .btn {
+  justify-self: start;
+  margin-top: var(--s-3);
+}
 .project__stack {
   color: var(--panel-muted);
   font-size: 0.9688rem;
@@ -605,6 +630,18 @@ a {
   border-radius: var(--r-md);
   background: #fff;
   font-family: var(--font-body);
+}
+.mock__badge {
+  position: absolute;
+  right: var(--s-2);
+  top: var(--s-1);
+  z-index: 1;
+  padding: 2px var(--s-3);
+  border-radius: var(--r-pill);
+  background: var(--panel-text);
+  color: var(--text);
+  font-size: 0.75rem;
+  font-weight: 500;
 }
 .mock__bar {
   display: flex;
@@ -864,9 +901,6 @@ a {
   }
   .stack {
     grid-template-columns: repeat(4, 1fr);
-  }
-  .projects {
-    grid-template-columns: 1.7fr 1fr;
   }
   .contact__grid {
     grid-template-columns: 1fr 1fr;
