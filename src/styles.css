@@ -251,6 +251,7 @@ a {
 .logo__name {
   font: 500 1.0625rem/1 var(--font-display);
   font-stretch: 118%;
+  white-space: nowrap;
 }
 .site-nav {
   display: none;
@@ -267,6 +268,108 @@ a {
 }
 .site-nav a:hover {
   color: var(--text);
+}
+
+.site-header__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+}
+
+/* Menú móvil (visible solo bajo 720px) */
+.menu-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  min-width: 44px;
+  min-height: 44px;
+  padding: var(--s-2) var(--s-4);
+  border: 1px solid var(--panel);
+  border-radius: var(--r-pill);
+  background: var(--bg);
+  color: var(--text);
+  font: 500 0.9375rem/1 var(--font-body);
+  cursor: pointer;
+  transition: background-color var(--t-fast) var(--ease);
+}
+.menu-toggle:hover {
+  background: var(--line);
+}
+.menu-toggle__icon,
+.menu-toggle__icon::before {
+  display: block;
+  width: 16px;
+  height: 2px;
+  background: currentColor;
+  border-radius: 2px;
+}
+.menu-toggle__icon {
+  position: relative;
+  height: 2px;
+  margin-block: 4px;
+}
+.menu-toggle__icon::before {
+  content: "";
+  position: absolute;
+  top: -5px;
+  left: 0;
+  box-shadow: 0 10px 0 currentColor;
+}
+.menu-toggle[aria-expanded="true"] .menu-toggle__icon {
+  background: transparent;
+}
+.menu-toggle[aria-expanded="true"] .menu-toggle__icon::before {
+  top: 0;
+  box-shadow: none;
+  transform: rotate(45deg);
+}
+.menu-toggle[aria-expanded="true"] .menu-toggle__icon::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 16px;
+  height: 2px;
+  background: currentColor;
+  border-radius: 2px;
+  transform: rotate(-45deg);
+}
+/* En pantallas angostas el botón queda solo con el icono; el nombre sigue disponible para lectores */
+@media (max-width: 479px) {
+  .menu-toggle {
+    padding-inline: var(--s-3);
+  }
+  .menu-toggle__label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+.mobile-menu {
+  border-top: 1px solid var(--line);
+  background: var(--bg);
+}
+.mobile-menu[hidden] {
+  display: none;
+}
+.mobile-menu ul {
+  display: grid;
+  padding-block: var(--s-3);
+}
+.mobile-menu a {
+  display: flex;
+  align-items: center;
+  min-height: 52px;
+  border-bottom: 1px solid var(--line);
+  font: 480 1.25rem/1.2 var(--font-display);
+  font-stretch: 112%;
+  text-decoration: none;
+}
+.mobile-menu li:last-child a {
+  border-bottom: 0;
 }
 
 /* ---------- Hero ---------- */
@@ -702,6 +805,10 @@ a {
 @media (min-width: 720px) {
   .site-nav {
     display: flex;
+  }
+  .menu-toggle,
+  .mobile-menu {
+    display: none;
   }
   .steps {
     grid-template-columns: repeat(2, 1fr);
