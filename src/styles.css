@@ -632,16 +632,12 @@ a {
   font-family: var(--font-body);
 }
 .mock__badge {
-  position: absolute;
-  right: var(--s-2);
-  top: var(--s-1);
-  z-index: 1;
-  padding: 2px var(--s-3);
-  border-radius: var(--r-pill);
+  padding: var(--s-1) var(--s-3);
   background: var(--panel-text);
   color: var(--text);
   font-size: 0.75rem;
   font-weight: 500;
+  text-align: center;
 }
 .mock__bar {
   display: flex;
