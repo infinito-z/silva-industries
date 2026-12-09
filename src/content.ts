@@ -28,9 +28,17 @@ export const nav = [
 ];
 
 export const hero = {
-  title: "Páginas web y sistemas a medida para negocios que quieren vender más",
+  eyebrow: "Estudio de desarrollo web · Perú",
+  title: "Páginas web y sistemas a medida para negocios que quieren conseguir más clientes",
   subtitle:
     "Diseño y programo tu página, tu catálogo o el sistema que necesita tu negocio. Precio fijo desde el inicio y trato directo conmigo, sin intermediarios.",
+  ctaWhatsapp: "Escríbeme por WhatsApp",
+  ctaExample: "Ver un ejemplo",
+};
+
+// Barra fija de WhatsApp que aparece en el celular al bajar por la página.
+export const sticky = {
+  label: "Escribir por WhatsApp",
 };
 
 // Selector del hero: arma un mensaje de WhatsApp con lo que la persona elige.
@@ -121,6 +129,6 @@ export const about = {
 
 export const contact = {
   title: "Hablemos de tu proyecto",
-  text: "Cuéntame en dos líneas qué necesitas. Te respondo el mismo día hábil.",
+  text: "Cuéntame en dos líneas qué necesitas. Te respondo lo antes posible.",
   whatsappLabel: "Escribir por WhatsApp",
 };

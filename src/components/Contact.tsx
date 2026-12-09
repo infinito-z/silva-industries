@@ -1,12 +1,12 @@
 import { useState } from "react";
 import { brand, contact } from "../content";
-import { whatsappLink } from "../whatsapp";
+import WhatsAppButton from "./WhatsAppButton";
 
 export default function Contact() {
   const [name, setName] = useState("");
   const [message, setMessage] = useState("");
 
-  // No hay servidor: el formulario abre WhatsApp con el mensaje ya escrito.
+  // No hay servidor: el botón es un enlace a WhatsApp que se actualiza con lo que escribes.
   const text = [
     name && `Hola, soy ${name}.`,
     message || "Quisiera conversar sobre un proyecto.",
@@ -29,10 +29,7 @@ export default function Contact() {
 
         <form
           className="form"
-          onSubmit={(event) => {
-            event.preventDefault();
-            window.open(whatsappLink(text), "_blank", "noopener,noreferrer");
-          }}
+          onSubmit={(event) => event.preventDefault()}
         >
           <label>
             Tu nombre
@@ -48,9 +45,9 @@ export default function Contact() {
               onChange={(e) => setMessage(e.target.value)}
             />
           </label>
-          <button className="btn btn--primary btn--block" type="submit">
+          <WhatsAppButton message={text} origin="contacto" className="btn btn--primary btn--block">
             {contact.whatsappLabel}
-          </button>
+          </WhatsAppButton>
         </form>
       </div>
     </section>

@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { brief, hero } from "../content";
-import { whatsappLink } from "../whatsapp";
+import WhatsAppButton from "./WhatsAppButton";
 
 type ChipGroupProps = {
   label: string;
@@ -45,22 +45,21 @@ export default function Hero() {
   return (
     <section className="hero" id="top">
       <div className="wrap">
+        <p className="hero__eyebrow">{hero.eyebrow}</p>
         <h1 className="hero__title">{hero.title}</h1>
 
         <div className="hero__grid">
           <div className="hero__copy">
             <p className="hero__subtitle">{hero.subtitle}</p>
             <div className="hero__actions">
-              <a className="btn btn--primary" href="#proyectos">
-                Ver un proyecto de ejemplo
-              </a>
-              <a className="btn btn--ghost" href="#servicios">
-                Qué hago
+              <WhatsAppButton origin="hero">{hero.ctaWhatsapp}</WhatsAppButton>
+              <a className="btn btn--ghost" href="#proyectos">
+                {hero.ctaExample}
               </a>
             </div>
           </div>
 
-          <div className="brief panel" aria-labelledby="brief-title">
+          <div className="brief panel" id="brief" aria-labelledby="brief-title">
             <h2 className="brief__title" id="brief-title">
               {brief.title}
             </h2>
@@ -69,9 +68,9 @@ export default function Hero() {
             <ChipGroup label={brief.businessLabel} options={brief.businessOptions} value={business} onChange={setBusiness} />
             <ChipGroup label={brief.needLabel} options={brief.needOptions} value={need} onChange={setNeed} />
 
-            <a className="btn btn--whatsapp btn--block" href={whatsappLink(message)} target="_blank" rel="noopener noreferrer">
+            <WhatsAppButton message={message} origin="selector" className="btn btn--whatsapp btn--block">
               {brief.cta}
-            </a>
+            </WhatsAppButton>
           </div>
         </div>
       </div>

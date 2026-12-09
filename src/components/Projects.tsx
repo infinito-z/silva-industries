@@ -1,6 +1,6 @@
 import { projects } from "../content";
 import SectionHeader from "./SectionHeader";
-import { whatsappLink } from "../whatsapp";
+import WhatsAppButton from "./WhatsAppButton";
 
 /** Maqueta del sitio de ejemplo, dibujada con CSS para no depender de imágenes. */
 function DessertMockup() {
@@ -69,14 +69,13 @@ export default function Projects() {
           <aside className="slot">
             <h3 className="slot__title">{openSlot.title}</h3>
             <p>{openSlot.description}</p>
-            <a
+            <WhatsAppButton
+              origin="proyectos"
               className="btn btn--ghost"
-              href={whatsappLink("Hola, tengo un negocio y me interesa que trabajemos juntos.")}
-              target="_blank"
-              rel="noopener noreferrer"
+              message="Hola, tengo un negocio y me interesa que trabajemos juntos."
             >
               Escríbeme
-            </a>
+            </WhatsAppButton>
           </aside>
         </div>
       </div>

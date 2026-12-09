@@ -7,6 +7,7 @@ import Stack from "./components/Stack";
 import About from "./components/About";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
+import StickyCta from "./components/StickyCta";
 import PendingBanner from "./components/PendingBanner";
 
 export default function App() {
@@ -26,6 +27,7 @@ export default function App() {
         <Contact />
       </main>
       <Footer />
+      <StickyCta />
       <PendingBanner />
     </>
   );

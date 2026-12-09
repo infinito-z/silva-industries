@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { brand, nav } from "../content";
-import { whatsappLink } from "../whatsapp";
+import WhatsAppButton from "./WhatsAppButton";
 
 export default function Header() {
   const [open, setOpen] = useState(false);
@@ -53,9 +53,9 @@ export default function Header() {
         </nav>
 
         <div className="site-header__actions">
-          <a className="btn btn--whatsapp btn--small" href={whatsappLink()} target="_blank" rel="noopener noreferrer">
+          <WhatsAppButton origin="encabezado" className="btn btn--whatsapp btn--small">
             WhatsApp
-          </a>
+          </WhatsAppButton>
           <button
             ref={toggleRef}
             type="button"

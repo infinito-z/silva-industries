@@ -782,6 +782,26 @@ a {
   opacity: 1;
 }
 
+/* Barra fija de WhatsApp (solo móvil) */
+.sticky-cta {
+  position: fixed;
+  inset: auto 0 0 0;
+  z-index: 40;
+  padding: var(--s-3) var(--gutter) max(var(--s-3), env(safe-area-inset-bottom));
+  background: color-mix(in srgb, var(--bg) 94%, transparent);
+  backdrop-filter: blur(8px);
+  border-top: 1px solid var(--line);
+  transform: translateY(100%);
+  visibility: hidden;
+  transition:
+    transform var(--t-base) var(--ease),
+    visibility 0s linear var(--t-base);
+}
+.sticky-cta[data-visible="true"] {
+  transform: none;
+  visibility: visible;
+  transition: transform var(--t-base) var(--ease);
+}
 /* Pie */
 .site-footer {
   padding-block: var(--s-8);
@@ -801,13 +821,21 @@ a {
   min-height: 44px;
 }
 
+/* Deja espacio al final para que la barra fija no tape el pie */
+@media (max-width: 719px) {
+  .site-footer {
+    padding-bottom: calc(var(--s-8) + 72px);
+  }
+}
+
 /* ---------- Pantallas medianas y grandes (apila antes si no cabe) ---------- */
 @media (min-width: 720px) {
   .site-nav {
     display: flex;
   }
   .menu-toggle,
-  .mobile-menu {
+  .mobile-menu,
+  .sticky-cta {
     display: none;
   }
   .steps {
