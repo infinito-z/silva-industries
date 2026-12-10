@@ -11,7 +11,7 @@ type Props = {
 };
 
 /** Enlace a WhatsApp con el aspecto de un botón. */
-export default function WhatsAppButton({ message, origin, className = "btn btn--whatsapp", children }: Props) {
+export default function WhatsAppButton({ message, origin, className = "btn btn--primary", children }: Props) {
   return (
     <a
       className={className}

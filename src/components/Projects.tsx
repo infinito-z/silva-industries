@@ -1,4 +1,4 @@
-import { projects, type Case, type RealCase } from "../content";
+import { projects, sections, type Case, type RealCase } from "../content";
 import SectionHeader from "./SectionHeader";
 import WhatsAppButton from "./WhatsAppButton";
 
@@ -75,7 +75,7 @@ function CaseCard({ item }: { item: Case }) {
   const Mockup = item.status === "conceptual" ? mockups[item.id] : undefined;
 
   return (
-    <article className="project panel">
+    <article className="project card">
       {item.status === "real" && item.image ? (
         <img className="project__image" src={item.image.src} alt={item.image.alt} loading="lazy" decoding="async" />
       ) : (
@@ -94,7 +94,7 @@ function CaseCard({ item }: { item: Case }) {
         </ul>
         {item.stack.length > 0 && <p className="project__stack">Hecho con {item.stack.join(", ")}.</p>}
         {item.status === "real" && item.href && (
-          <a className="btn btn--primary btn--small" href={item.href} target="_blank" rel="noopener noreferrer">
+          <a className="btn btn--tint" href={item.href} target="_blank" rel="noopener noreferrer">
             Ver el sitio
           </a>
         )}
@@ -110,7 +110,7 @@ export default function Projects() {
   return (
     <section className="section" id="proyectos" aria-labelledby="proyectos-title">
       <div className="wrap">
-        <SectionHeader id="proyectos-title" index="03" title="Proyectos" />
+        <SectionHeader id="proyectos-title" {...sections.projects} />
 
         <div className="projects">
           {cases.map((item) => (
@@ -123,7 +123,7 @@ export default function Projects() {
               <p>{openSlot.description}</p>
               <WhatsAppButton
                 origin="proyectos"
-                className="btn btn--ghost"
+                className="btn btn--outline"
                 message="Hola, tengo un negocio y me interesa que trabajemos juntos."
               >
                 Escríbeme

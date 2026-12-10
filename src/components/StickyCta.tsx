@@ -19,7 +19,7 @@ export default function StickyCta() {
 
   return (
     <div className="sticky-cta" data-visible={visible}>
-      <WhatsAppButton origin="barra-fija" className="btn btn--whatsapp btn--block">
+      <WhatsAppButton origin="barra-fija" className="btn btn--primary btn--block">
         {sticky.label}
       </WhatsAppButton>
     </div>

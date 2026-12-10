@@ -1,7 +1,7 @@
 # Silva Industries: sitio web
 
 Sitio de una sola página hecho con Vite, React y TypeScript. No usa backend ni librerías de UI.
-Diseño: canvas oscuro con paneles claros (basado en `mercury-com-DESIGN.md`) y verde como único acento.
+Diseño según `DESIGN.md`: papel cálido, tarjetas con borde fino, un único azul de acción y tarjetas de color.
 
 ## Cómo correrlo
 
@@ -32,7 +32,7 @@ Todo valor que empieza con `PENDIENTE` es un dato que falta: se ve en rojo en pa
 
 ### Colores, tipografía y espaciado
 
-Variables al inicio de `src/styles.css` (`--bg`, `--accent`, `--s-*`, …). Las fuentes están autoalojadas en `public/fonts/` (Archivo e IBM Plex Sans, subconjunto latino).
+Variables al inicio de `src/styles.css` (`--blue`, `--canvas`, `--marigold`, …). Las fuentes están autoalojadas en `public/fonts/` (Inter y Source Serif 4, subconjunto latino). Los ejemplos de web por rubro del selector se editan en `businesses`, en `src/content.ts`.
 
 ## Cómo publicarlo
 

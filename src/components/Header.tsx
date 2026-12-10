@@ -21,7 +21,7 @@ export default function Header() {
       if (headerRef.current && !headerRef.current.contains(event.target as Node)) setOpen(false);
     };
     // Si la pantalla se ensancha, la navegación vuelve a la barra y el menú se cierra.
-    const wide = window.matchMedia("(min-width: 720px)");
+    const wide = window.matchMedia("(min-width: 1020px)");
     const onWide = () => wide.matches && setOpen(false);
 
     document.addEventListener("keydown", onKeyDown);
@@ -53,7 +53,7 @@ export default function Header() {
         </nav>
 
         <div className="site-header__actions">
-          <WhatsAppButton origin="encabezado" className="btn btn--whatsapp btn--small">
+          <WhatsAppButton origin="encabezado" className="btn btn--tint btn--small">
             WhatsApp
           </WhatsAppButton>
           <button

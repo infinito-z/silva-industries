@@ -16,7 +16,8 @@ export default function Contact() {
 
   return (
     <section className="contact" id="contacto" aria-labelledby="contacto-title">
-      <div className="wrap contact__grid">
+      <div className="wrap">
+        <div className="contact__card">
         <div>
           <h2 className="contact__title" id="contacto-title">
             {contact.title}
@@ -49,6 +50,7 @@ export default function Contact() {
             {contact.whatsappLabel}
           </WhatsAppButton>
         </form>
+        </div>
       </div>
     </section>
   );

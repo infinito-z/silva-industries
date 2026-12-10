@@ -37,12 +37,12 @@ export const nav = [
 ];
 
 export const hero = {
-  eyebrow: "Estudio de desarrollo web · Perú",
-  title: "Páginas web y sistemas a medida para negocios que quieren conseguir más clientes",
+  // El título se arma así: "<titleStart> <palabra del rubro elegido>".
+  titleStart: "Páginas web y sistemas para tu",
   subtitle:
     "Diseño y programo tu página, tu catálogo o el sistema que necesita tu negocio. Precio fijo desde el inicio y trato directo conmigo, sin intermediarios.",
   ctaWhatsapp: "Escríbeme por WhatsApp",
-  ctaExample: "Ver un ejemplo",
+  ctaServices: "Ver qué hago",
 };
 
 // Barra fija de WhatsApp que aparece en el celular al bajar por la página.
@@ -50,59 +50,176 @@ export const sticky = {
   label: "Escribir por WhatsApp",
 };
 
-// Selector del hero: arma un mensaje de WhatsApp con lo que la persona elige.
+// Selector del hero: la persona elige su rubro y ve un ejemplo de web para él.
+// Los nombres, productos y precios son inventados y se muestran rotulados como ejemplo.
+export type Business = {
+  id: "pasteleria" | "restaurante" | "tienda" | "consultorio" | "otro";
+  /** Texto del botón. */
+  label: string;
+  /** Palabra que completa el título del hero. */
+  noun: string;
+  /** Cómo se escribe en el mensaje de WhatsApp. */
+  inMessage: string;
+  preview: {
+    siteName: string;
+    domain: string;
+    headline: string;
+    action: string;
+    items: { name: string; detail: string }[];
+  };
+};
+
+export const businesses: Business[] = [
+  {
+    id: "pasteleria",
+    label: "Pastelería",
+    noun: "pastelería",
+    inMessage: "una pastelería",
+    preview: {
+      siteName: "Postres Lúcuma",
+      domain: "postreslucuma.pe",
+      headline: "Dulces hechos en casa, por encargo",
+      action: "Pedir por WhatsApp",
+      items: [
+        { name: "Torta de lúcuma", detail: "S/ 68" },
+        { name: "Alfajores x12", detail: "S/ 24" },
+        { name: "Suspiro limeño", detail: "S/ 9" },
+      ],
+    },
+  },
+  {
+    id: "restaurante",
+    label: "Restaurante",
+    noun: "restaurante",
+    inMessage: "un restaurante o cafetería",
+    preview: {
+      siteName: "Sazón del Barrio",
+      domain: "sazondelbarrio.pe",
+      headline: "La carta de hoy, lista en tu celular",
+      action: "Reservar mesa",
+      items: [
+        { name: "Lomo saltado", detail: "S/ 28" },
+        { name: "Ají de gallina", detail: "S/ 22" },
+        { name: "Chicha morada", detail: "S/ 8" },
+      ],
+    },
+  },
+  {
+    id: "tienda",
+    label: "Tienda",
+    noun: "tienda",
+    inMessage: "una tienda",
+    preview: {
+      siteName: "Bazar La Esquina",
+      domain: "bazarlaesquina.pe",
+      headline: "Mira el catálogo y pide sin salir de casa",
+      action: "Ver catálogo",
+      items: [
+        { name: "Mochila escolar", detail: "S/ 55" },
+        { name: "Taza pintada", detail: "S/ 18" },
+        { name: "Agenda 2027", detail: "S/ 25" },
+      ],
+    },
+  },
+  {
+    id: "consultorio",
+    label: "Consultorio",
+    noun: "consultorio",
+    inMessage: "un consultorio o negocio de servicios",
+    preview: {
+      siteName: "Consultorio Sonrisa",
+      domain: "consultoriosonrisa.pe",
+      headline: "Agenda tu cita sin llamadas",
+      action: "Separar cita",
+      items: [
+        { name: "Limpieza dental", detail: "Lun a vie" },
+        { name: "Evaluación", detail: "Sábados" },
+        { name: "Ortodoncia", detail: "Con cita" },
+      ],
+    },
+  },
+  {
+    id: "otro",
+    label: "Otro",
+    noun: "negocio",
+    inMessage: "otro tipo de negocio",
+    preview: {
+      siteName: "Tu negocio",
+      domain: "tunegocio.pe",
+      headline: "Lo que vendes, claro y a un toque",
+      action: "Escribir ahora",
+      items: [
+        { name: "Tus productos", detail: "o servicios" },
+        { name: "Tu ubicación", detail: "en el mapa" },
+        { name: "Tus horarios", detail: "al día" },
+      ],
+    },
+  },
+];
+
 export const brief = {
   title: "Cuéntame qué necesitas",
-  lead: "Elige y te respondo por WhatsApp con una propuesta.",
-  businessLabel: "Mi negocio es",
-  businessOptions: ["Restaurante o cafetería", "Tienda o catálogo", "Servicios o consultorio", "Otro"],
+  businessLegend: "¿Qué negocio tienes?",
   needLabel: "Necesito",
-  needOptions: [
-    "Una página web",
-    "Un catálogo con pedidos",
-    "Un sistema interno",
-    "Mejorar mi web actual",
-  ],
-  cta: "Enviar por WhatsApp",
+  needOptions: ["Una página web", "Un catálogo con pedidos", "Un sistema interno", "Mejorar mi web actual"],
+  messageLabel: "Tu mensaje",
+  cta: "Enviar este mensaje",
+  greeting: "Hola, vi Silva Industries y quisiera cotizar un proyecto.",
+  exampleNote: "Ejemplo, no es un cliente real",
+};
+
+// Encabezados de cada sección: título y una frase de apoyo.
+export const sections = {
+  services: { title: "Lo que puedo construir", lead: "Tres formas de empezar, según dónde está hoy tu negocio." },
+  process: { title: "Cómo trabajamos", lead: "Cuatro pasos. Sabes cuánto cuesta antes de que escriba una línea de código." },
+  projects: { title: "Proyectos", lead: "Un ejemplo para que veas el estilo de trabajo, y un lugar libre para el primer caso real." },
+  stack: { title: "Con qué construyo", lead: "Tecnologías conocidas, para que tu proyecto no dependa de algo raro." },
 };
 
 export const services = [
   {
+    id: "web",
     title: "Páginas web y catálogos",
     description:
       "Una página rápida que se ve bien en el celular, con tus productos, tu ubicación y un botón para que te escriban por WhatsApp.",
     idealFor: "Negocios que hoy dependen solo de redes sociales.",
   },
   {
+    id: "sistema",
     title: "Sistemas web a medida",
     description:
       "Pedidos, inventario, reservas o un panel para que actualices tus productos sin pedirle nada a nadie. Con base de datos y usuarios.",
     idealFor: "Negocios que ya llevan todo en cuadernos o Excel.",
   },
   {
+    id: "mejora",
     title: "Mejora de webs existentes",
     description:
       "Si ya tienes una web que carga lenta, se ve mal en el celular o no te trae clientes, la reviso y la dejo funcionando como debería.",
     idealFor: "Negocios con una página que nadie actualiza.",
   },
-];
+] as const;
 
 export const process = [
   {
     title: "Conversamos",
-    description: "Me cuentas cómo funciona tu negocio y qué quieres lograr. Sin costo.",
+    description: "Me cuentas cómo funciona tu negocio y qué quieres lograr.",
+    tag: "Sin costo",
   },
   {
-    title: "Propuesta con precio fijo",
+    title: "Propuesta",
     description: "Recibes alcance, plazo y precio por escrito antes de empezar.",
+    tag: "Precio fijo",
   },
   {
-    title: "Desarrollo con avances",
+    title: "Desarrollo",
     description: "Ves el progreso cada semana y puedes pedir cambios mientras se construye.",
+    tag: "Avance semanal",
   },
   {
-    title: "Entrega y soporte",
+    title: "Entrega",
     description: "Publico tu sitio, te explico cómo usarlo y me quedo atento los primeros días.",
+    tag: "Con soporte",
   },
 ];
 

@@ -1,19 +1,17 @@
 type Props = {
   id: string;
-  index: string;
   title: string;
+  lead: string;
 };
 
-/** Encabezado de sección: número en acento + título. */
-export default function SectionHeader({ id, index, title }: Props) {
+/** Encabezado de sección: título grande y una frase en serif. */
+export default function SectionHeader({ id, title, lead }: Props) {
   return (
     <header className="section__head">
-      <p className="section__index" aria-hidden="true">
-        {index}
-      </p>
       <h2 className="section__title" id={id}>
         {title}
       </h2>
+      <p className="section__lead">{lead}</p>
     </header>
   );
 }
