@@ -44,7 +44,7 @@ El build genera la carpeta `dist/`. Hay tres caminos:
 
 **Hosting compartido:** corre `npm run build` y sube el **contenido** de `dist/` a `public_html` (incluye `.htaccess`; si no lo ves, activa "mostrar archivos ocultos"). Cuando el dominio tenga SSL, descomenta las 3 líneas de HTTPS en `.htaccess`.
 
-**Antes de publicar:** completa `brand.siteUrl` (por ejemplo `https://silvaindustries.pe`). Con eso el build deja de marcar el sitio como `noindex` y genera `sitemap.xml`, `canonical` y la URL absoluta de la imagen para compartir.
+**Dominio:** `brand.siteUrl` apunta a la dirección de GitHub Pages. Cuando compres un dominio, cámbialo ahí; de él salen `canonical`, `sitemap.xml` y la URL de la imagen para compartir.
 
 ## SEO y compartir
 
@@ -62,7 +62,7 @@ Todos los botones de WhatsApp pasan por `track()` en `src/whatsapp.ts`, que hoy 
 
 ## Pendientes tuyos
 
-- [ ] `brand.siteUrl`: dominio del sitio.
+- [ ] Comprar un dominio y ponerlo en `brand.siteUrl` (hoy usa GitHub Pages).
 - [ ] Confirmar que "Postres Lúcuma" se presenta como diseño de ejemplo (ver `projects.cases`); si existe como demo funcional, ajustar el texto y agregar `stack`.
 - [ ] Revisar las promesas del texto: "cotización antes de empezar", "avances cada semana", "te respondo lo antes posible".
 - [ ] Cuando tengas un cliente real y su permiso, agregar su caso.

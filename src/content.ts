@@ -16,7 +16,7 @@ export const brand = {
   portfolioUrl: "https://infinito-z.github.io/portafolio/",
   // Dirección pública del sitio, sin "/" final. Ej.: "https://silvaindustries.pe".
   // Mientras esté pendiente, el sitio se compila con "noindex" y sin sitemap.
-  siteUrl: "PENDIENTE: dominio del sitio (https://...)",
+  siteUrl: "https://infinito-z.github.io/silva-industries",
 };
 
 // Textos para buscadores y para cuando compartes el enlace (WhatsApp, Facebook, LinkedIn...).
