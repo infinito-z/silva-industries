@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { brand, nav } from "../content";
+import Logo from "./Logo";
 import WhatsAppButton from "./WhatsAppButton";
 
 export default function Header() {
@@ -38,10 +39,7 @@ export default function Header() {
     <header className="site-header" ref={headerRef}>
       <div className="wrap site-header__inner">
         <a className="logo" href="#top">
-          <span className="logo__mark" aria-hidden="true">
-            S
-          </span>
-          <span className="logo__name">{brand.name}</span>
+          <Logo label={brand.name} />
         </a>
 
         <nav className="site-nav" aria-label="Principal">

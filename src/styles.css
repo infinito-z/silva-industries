@@ -185,20 +185,10 @@ a {
   min-height: 44px;
   text-decoration: none;
 }
-.logo__mark {
-  display: grid;
-  place-items: center;
-  width: 30px;
-  height: 30px;
-  border: 2px solid var(--ink);
-  border-radius: var(--r-button);
-  background: var(--marigold);
-  font-weight: 700;
-}
-.logo__name {
-  font-weight: 700;
-  letter-spacing: -0.015em;
-  white-space: nowrap;
+.logo__svg {
+  display: block;
+  width: auto;
+  height: 40px;
 }
 .site-nav {
   display: none;
@@ -1214,4 +1204,16 @@ a {
     animation: none !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+/* El logo es ancho: se reduce donde la barra queda justa. */
+@media (max-width: 379px), (min-width: 1020px) and (max-width: 1099px) {
+  .logo__svg {
+    height: 32px;
+  }
+}
+
+/* Los garabatos decorativos no deben provocar scroll horizontal. */
+.hero {
+  overflow-x: clip;
 }

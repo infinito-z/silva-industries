@@ -38,6 +38,8 @@ Variables al inicio de `src/styles.css` (`--blue`, `--canvas`, `--marigold`, …
 
 El build genera la carpeta `dist/`. Hay tres caminos:
 
+**GitHub Pages:** sube el repositorio a GitHub y en *Settings > Pages* elige *Source: GitHub Actions*. El workflow `.github/workflows/deploy.yml` publica cada push a `main`. Después pon la URL publicada en `brand.siteUrl` para quitar el `noindex`.
+
 **Vercel o Netlify:** sube el proyecto a GitHub e impórtalo. Comando `npm run build`, carpeta `dist`. Ya están `vercel.json` y `netlify.toml` con caché y cabeceras de seguridad.
 
 **Hosting compartido:** corre `npm run build` y sube el **contenido** de `dist/` a `public_html` (incluye `.htaccess`; si no lo ves, activa "mostrar archivos ocultos"). Cuando el dominio tenga SSL, descomenta las 3 líneas de HTTPS en `.htaccess`.
@@ -60,9 +62,8 @@ Todos los botones de WhatsApp pasan por `track()` en `src/whatsapp.ts`, que hoy 
 
 ## Pendientes tuyos
 
-- [ ] `brand.portfolioUrl`: enlace a tu portafolio profesional.
 - [ ] `brand.siteUrl`: dominio del sitio.
 - [ ] Confirmar que "Postres Lúcuma" se presenta como diseño de ejemplo (ver `projects.cases`); si existe como demo funcional, ajustar el texto y agregar `stack`.
-- [ ] Revisar las promesas del texto: "precio fijo", "avances cada semana", "te respondo lo antes posible".
+- [ ] Revisar las promesas del texto: "cotización antes de empezar", "avances cada semana", "te respondo lo antes posible".
 - [ ] Cuando tengas un cliente real y su permiso, agregar su caso.
 - [ ] (Opcional) Elegir y conectar una analítica.

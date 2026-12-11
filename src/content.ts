@@ -13,7 +13,7 @@ export const brand = {
   whatsapp: "51994984656",
   email: "svsilvat@gmail.com",
   // Enlace a tu portafolio profesional (el de programador junior).
-  portfolioUrl: "PENDIENTE: enlace a tu portafolio profesional",
+  portfolioUrl: "https://infinito-z.github.io/portafolio/",
   // Dirección pública del sitio, sin "/" final. Ej.: "https://silvaindustries.pe".
   // Mientras esté pendiente, el sitio se compila con "noindex" y sin sitemap.
   siteUrl: "PENDIENTE: dominio del sitio (https://...)",
@@ -24,7 +24,7 @@ export const brand = {
 export const seo = {
   title: "Silva Industries | Páginas web y sistemas a medida en Perú",
   description:
-    "Estudio de desarrollo web en Perú. Páginas web, catálogos y sistemas a medida para negocios locales. Precio fijo y trato directo. Escríbeme por WhatsApp.",
+    "Estudio de desarrollo web en Perú. Páginas web, catálogos y sistemas a medida para negocios locales. Cotización antes de empezar. Escríbeme por WhatsApp.",
   ogImageAlt: "Silva Industries: páginas web y sistemas a medida para negocios en Perú",
 };
 
@@ -40,7 +40,7 @@ export const hero = {
   // El título se arma así: "<titleStart> <palabra del rubro elegido>".
   titleStart: "Páginas web y sistemas para tu",
   subtitle:
-    "Diseño y programo tu página, tu catálogo o el sistema que necesita tu negocio. Precio fijo desde el inicio y trato directo conmigo, sin intermediarios.",
+    "Diseño y programo tu página, tu catálogo o el sistema que necesita tu negocio. Cotización antes de empezar y trato directo conmigo, sin intermediarios.",
   ctaWhatsapp: "Escríbeme por WhatsApp",
   ctaServices: "Ver qué hago",
 };
@@ -209,7 +209,7 @@ export const process = [
   {
     title: "Propuesta",
     description: "Recibes alcance, plazo y precio por escrito antes de empezar.",
-    tag: "Precio fijo",
+    tag: "Cotización",
   },
   {
     title: "Desarrollo",
